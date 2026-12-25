@@ -1,6 +1,8 @@
 # build-interactive-roadmap
 
-A Kimi Work skill for building validated, flowchart-style development roadmaps as standalone interactive HTML sites. It uses Archify `workflow` v2 for the diagram and adds roadmap-stage details, capability items, roadmap-item associations, deep links, resizable detail dialogs, and custom table pages.
+A portable agent skill and standalone Python toolset for building validated, flowchart-style development roadmaps as standalone interactive HTML sites. It uses Archify `workflow` v2 for the diagram and adds roadmap-stage details, capability items, roadmap-item associations, deep links, resizable detail dialogs, and custom table pages.
+
+The project is not tied to a specific agent platform. Kimi Work is one compatible host and the environment used for the current development and validation; it is not a runtime dependency of the generator scripts.
 
 ## What it provides
 
@@ -25,7 +27,17 @@ A `formalChange` value is only an optional reference to a real Change name. The 
 - Archify CLI, supplied through `--cli`, `ARCHIFY_CLI`, `PATH`, or `ARCHIFY_HOME`
 - Chrome for browser visual checks
 
-## Quick start
+## Usage modes
+
+### As an agent skill
+
+On an agent platform that supports `SKILL.md`-based skills, make this directory available through that platform's skill-discovery mechanism. The agent can then follow `SKILL.md`, copy the JSON templates, and invoke the Python scripts. Installation and invocation are host-specific; the skill itself does not call a Kimi-specific API.
+
+### As a standalone CLI tool
+
+Run `scripts/roadmap.py` and `scripts/roadmap_site.py` directly with Python. This mode does not require an agent host. The generated HTML sites are standalone artifacts that can be opened in a browser.
+
+## Quick start: standalone CLI
 
 Run the following commands from the skill directory. Replace the Archify and Chrome paths with paths valid in your environment.
 
@@ -60,7 +72,7 @@ scripts/
 
 ## Versioning
 
-Use Git tags and GitHub Releases to record skill package versions. The site configuration's `formatVersion: 2` describes the JSON format and is not the repository release version.
+Use Git tags to record skill package versions; GitHub Releases can be added later when needed. The site configuration's `formatVersion: 2` describes the JSON format and is not the repository release version.
 
 ## License
 
