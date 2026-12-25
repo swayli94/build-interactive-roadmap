@@ -1,0 +1,419 @@
+{
+  "formatVersion": 2,
+  "title": "项目全局开发路线图",
+  "version": "v0.1",
+  "updated": "2026-11-23",
+  "notes": {
+    "title": "读图与交付边界",
+    "items": [
+      "本文件是通用模板示例；替换为项目事实后，再把版本、日期和路线状态用于正式交付。",
+      "节点单击后查看路线阶段条目与关联 计划项；条目编号用于稳定深链接，不代表任务已经立项。",
+      "依赖边表示真实前置关系；计划项 只通过 covers 关联条目，不从条目文本自动推断。"
+    ]
+  },
+  "pages": [
+    {
+      "file": "gates.html",
+      "navLabel": "测试门与集成门",
+      "title": "测试门／项目能力验收门列表",
+      "subtitle": "从路线阶段出口到并行分支汇合的验证索引",
+      "note": "模板示例按首验责任组织集成门；项目使用时应替换为真实前置、测试范围和出口证据。",
+      "columns": [
+        "集成门",
+        "验证范围",
+        "必要前置",
+        "出口证据"
+      ],
+      "rows": [
+        [
+          "G0 事实基线门",
+          "范围、术语、权威来源",
+          "项目资料与现状盘点",
+          "基线记录完整，待决策项未被写成事实"
+        ],
+        [
+          "G1 公共核心首验",
+          "最小公共模型与接口",
+          "G0",
+          "最小案例、单元验证和确定性记录"
+        ],
+        [
+          "G2 公共复用验证",
+          "组合能力与复用接口",
+          "G1",
+          "复用案例、公共契约和回归证据"
+        ],
+        [
+          "G3A／G3B 分支验收",
+          "专业链 A／B 与公共交付契约",
+          "G2；相应公共交付能力",
+          "各分支独立投影、外部交接与结果读取证据"
+        ],
+        [
+          "G4 项目能力验收门",
+          "并行分支汇合与失败处理",
+          "G3A、G3B 及辅助接口验证",
+          "组合案例、跨分支回归与通用性证据"
+        ],
+        [
+          "G5 稳定化与发布门",
+          "接口稳定、扩展接入和持续回归",
+          "G4",
+          "版本记录、扩展验收和持续回归结果"
+        ]
+      ],
+      "footer": "集成门表示主要首验责任，不排除其他阶段继续回归；模板行不是任何真实项目的完成结论。"
+    },
+    {
+      "file": "capabilities.html",
+      "navLabel": "最终能力列表",
+      "title": "最终能力—路线阶段—集成门总映射",
+      "subtitle": "从目标能力反向检查路线阶段归属与验证覆盖",
+      "note": "本表表示主要归属而非排他任务分配；用于发现遗漏，不替代各路线阶段的详细完成判据。",
+      "columns": [
+        "最终能力",
+        "主要路线阶段",
+        "主要集成门",
+        "反向检查要点"
+      ],
+      "rows": [
+        [
+          "F1 公共模型与复用接口",
+          "S0、S1、S2、S6",
+          "G0、G1、G2、G5",
+          "公共语义和接口不能被专业分支各自复制或静默替代"
+        ],
+        [
+          "F2 端到端交付与治理",
+          "S3、AUX",
+          "G3A／G3B",
+          "输入、处理、输出、读取、干预和审计共享同一证据边界"
+        ],
+        [
+          "F3 多专业工具链交接",
+          "S4A、S4B",
+          "G3A、G3B",
+          "每条专业链独立验收，并明确公共投影与外部软件责任"
+        ],
+        [
+          "F4 组合案例与持续回归",
+          "S5、S6",
+          "G4、G5",
+          "汇合验证覆盖跨分支兼容性；扩展项不能绕过各自验收门"
+        ]
+      ],
+      "footer": "模板生成的反向检查索引；实际能力名称、归属和证据要求以项目现行规格为准。"
+    }
+  ],
+  "stages": {
+    "s0": {
+      "code": "S0",
+      "title": "目标与事实基线",
+      "goal": "明确路线范围、事实来源和后续变更的记录边界。",
+      "items": [
+        {
+          "id": "S0.1",
+          "type": "能力",
+          "text": "建立范围、术语、权威来源和当前状态基线。"
+        },
+        {
+          "id": "S0.2",
+          "type": "完成判据",
+          "text": "路线中的阶段、依赖和待决策项均可追溯到项目证据。"
+        }
+      ]
+    },
+    "s1": {
+      "code": "S1",
+      "title": "最小公共核心",
+      "goal": "用最小闭环验证公共模型和确定性行为。",
+      "items": [
+        {
+          "id": "S1.1",
+          "type": "能力",
+          "text": "形成可被后续阶段复用的公共核心与最小接口。"
+        },
+        {
+          "id": "S1.2",
+          "type": "完成判据",
+          "text": "最小案例通过确定性检查和公共核心单元验证。"
+        }
+      ]
+    },
+    "s2": {
+      "code": "S2",
+      "title": "可复用能力",
+      "goal": "把最小核心扩展为可组合、可回归的公共能力。",
+      "items": [
+        {
+          "id": "S2.1",
+          "type": "能力",
+          "text": "提供组合能力、复用接口和面向专业分支的公共契约。"
+        },
+        {
+          "id": "S2.2",
+          "type": "完成判据",
+          "text": "复用案例和回归证据覆盖公共契约，而非只验证单一调用。"
+        }
+      ]
+    },
+    "s3": {
+      "code": "S3",
+      "title": "最小端到端交付",
+      "goal": "验证从输入、核心处理到输出交接的公共交付闭环。",
+      "items": [
+        {
+          "id": "S3.1",
+          "type": "能力",
+          "text": "贯通最小输入、处理、输出及辅助接口的协同路径。"
+        },
+        {
+          "id": "S3.2",
+          "type": "完成判据",
+          "text": "端到端案例明确记录输入、交付物、验证结果和已知边界。"
+        }
+      ]
+    },
+    "support": {
+      "code": "AUX",
+      "title": "辅助接口与治理",
+      "goal": "让读取、干预、审计和反馈复用公共模型与证据。",
+      "items": [
+        {
+          "id": "AUX.1",
+          "type": "能力",
+          "text": "提供与公共交付链一致的读取、干预和审计接口。"
+        },
+        {
+          "id": "AUX.2",
+          "type": "必要前置",
+          "text": "公共模型、权限边界和证据格式已达到可协同验证状态。"
+        }
+      ]
+    },
+    "s4a": {
+      "code": "S4A",
+      "title": "专业链 A",
+      "goal": "在公共交付契约上独立验证专业投影与外部工具链 A。",
+      "items": [
+        {
+          "id": "S4A.1",
+          "type": "能力",
+          "text": "复用公共契约完成专业链 A 的投影、交接和结果读取。"
+        },
+        {
+          "id": "S4A.2",
+          "type": "完成判据",
+          "text": "专业链 A 的独立案例和交接证据达到分支出口要求。"
+        }
+      ]
+    },
+    "s4b": {
+      "code": "S4B",
+      "title": "专业链 B",
+      "goal": "在公共交付契约上独立验证专业投影与外部工具链 B。",
+      "items": [
+        {
+          "id": "S4B.1",
+          "type": "能力",
+          "text": "复用公共契约完成专业链 B 的投影、交接和结果读取。"
+        },
+        {
+          "id": "S4B.2",
+          "type": "完成判据",
+          "text": "专业链 B 的独立案例和交接证据达到分支出口要求。"
+        }
+      ]
+    },
+    "s5": {
+      "code": "S5",
+      "title": "案例汇合与回归",
+      "goal": "让并行分支在显式集成门共同验证，而不是默认相互兼容。",
+      "items": [
+        {
+          "id": "S5.1",
+          "type": "能力",
+          "text": "组合专业分支、公共核心和辅助接口进行端到端回归。"
+        },
+        {
+          "id": "S5.2",
+          "type": "完成判据",
+          "text": "汇合案例、失败处理和跨分支通用性证据全部可读。"
+        }
+      ]
+    },
+    "s6": {
+      "code": "S6",
+      "title": "持续扩展与稳定化",
+      "goal": "在稳定公共契约上持续扩展能力，并保留发布与回归证据。",
+      "items": [
+        {
+          "id": "S6.1",
+          "type": "能力",
+          "text": "维护接口稳定、扩展接入、版本发布和持续回归机制。"
+        },
+        {
+          "id": "S6.2",
+          "type": "完成判据",
+          "text": "扩展项按各自验收门接入，不以持续演进名义省略验证。"
+        }
+      ]
+    }
+  },
+  "roadmapItems": [
+    {
+      "id": "S0.I1",
+      "name": "建立路线事实基线",
+      "purpose": "登记范围、事实来源、术语和路线维护规则。",
+      "covers": [
+        "S0.1",
+        "S0.2"
+      ],
+      "dependsOn": [],
+      "gates": [
+        "G0"
+      ],
+      "stage": "S0",
+      "scopeClass": "mainline",
+      "lifecycle": "planned",
+      "stableBaseline": "notRequired",
+      "recordRole": "executable",
+      "verificationMode": "core",
+      "onDemandExternalDependsOn": [],
+      "acceptanceProfile": "affected",
+      "formalChange": null
+    },
+    {
+      "id": "S1.I1",
+      "name": "验证最小公共核心",
+      "purpose": "形成公共核心最小闭环和可复验的单元证据。",
+      "covers": [
+        "S1.1",
+        "S1.2"
+      ],
+      "dependsOn": [
+        "S0.I1"
+      ],
+      "gates": [
+        "G1"
+      ],
+      "stage": "S1",
+      "scopeClass": "mainline",
+      "lifecycle": "planned",
+      "stableBaseline": "notRequired",
+      "recordRole": "executable",
+      "verificationMode": "core",
+      "onDemandExternalDependsOn": [],
+      "acceptanceProfile": "affected",
+      "formalChange": null
+    },
+    {
+      "id": "S2.I1",
+      "name": "开放公共复用契约",
+      "purpose": "验证公共组合能力，并为专业链 A 提供复用接口。",
+      "covers": [
+        "S2.1",
+        "S4A.1"
+      ],
+      "dependsOn": [
+        "S1.I1"
+      ],
+      "gates": [
+        "G2",
+        "G3A"
+      ],
+      "stage": "S2",
+      "scopeClass": "mainline",
+      "lifecycle": "planned",
+      "stableBaseline": "notRequired",
+      "recordRole": "executable",
+      "verificationMode": "core",
+      "onDemandExternalDependsOn": [],
+      "acceptanceProfile": "affected",
+      "formalChange": null
+    },
+    {
+      "id": "S3.I1",
+      "name": "贯通公共交付与协同接口",
+      "purpose": "联合验证端到端交付、辅助接口和专业链 B 的公共输入。",
+      "covers": [
+        "S3.1",
+        "AUX.1",
+        "S4B.1"
+      ],
+      "dependsOn": [
+        "S2.I1"
+      ],
+      "gates": [
+        "G3B"
+      ],
+      "stage": "S3",
+      "scopeClass": "mainline",
+      "lifecycle": "planned",
+      "stableBaseline": "notRequired",
+      "recordRole": "executable",
+      "verificationMode": "core",
+      "onDemandExternalDependsOn": [],
+      "acceptanceProfile": "affected",
+      "formalChange": null
+    },
+    {
+      "id": "S5.I1",
+      "name": "执行分支汇合回归",
+      "purpose": "验证并行专业链与公共主干在集成门的共同出口证据。",
+      "covers": [
+        "S5.1",
+        "S5.2"
+      ],
+      "dependsOn": [
+        "S3.I1"
+      ],
+      "gates": [
+        "G4"
+      ],
+      "stage": "S5",
+      "scopeClass": "mainline",
+      "lifecycle": "planned",
+      "stableBaseline": "notRequired",
+      "recordRole": "executable",
+      "verificationMode": "core",
+      "onDemandExternalDependsOn": [],
+      "acceptanceProfile": "affected",
+      "formalChange": null
+    },
+    {
+      "id": "S6.I1",
+      "name": "建立持续扩展与发布回归",
+      "purpose": "登记接口稳定、扩展接入和持续发布回归机制。",
+      "covers": [
+        "S6.1",
+        "S6.2"
+      ],
+      "dependsOn": [
+        "S5.I1"
+      ],
+      "gates": [
+        "G5"
+      ],
+      "stage": "S6",
+      "scopeClass": "mainline",
+      "lifecycle": "planned",
+      "stableBaseline": "notRequired",
+      "recordRole": "executable",
+      "verificationMode": "core",
+      "onDemandExternalDependsOn": [],
+      "acceptanceProfile": "affected",
+      "formalChange": null
+    }
+  ],
+  "itemsPage": {
+    "file": "changes.html",
+    "navLabel": "计划项 关联表",
+    "title": "路线阶段条目—计划项 关联",
+    "subtitle": "稳定条目编号与路线 计划项 的多对多追踪视图",
+    "note": "以每个 计划项 的 covers 列表为唯一手工关联事实源；弹层和本页反向生成关联。路线代号不等于真实 OpenSpec Change，实际状态仍以仓库记录为准。",
+    "emptyTitle": "尚未登记路线 计划项",
+    "emptyText": "当前只建立记录规范和空视图；不会根据路线阶段条目自动编造 计划项。",
+    "footer": "模板生成的只读关联视图，不替代具体 计划项 的提案、规格、内部计划或仓库状态。"
+  }
+}

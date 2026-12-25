@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "项目全局开发路线图",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "roadmap.html"
+  },
+  "lanes": [
+    { "id": "support", "label": "辅助接口与治理侧支" },
+    { "id": "main", "label": "公共主干：S0 → S1 → S2 → S3" },
+    { "id": "parallel", "label": "并行专业链：S4A／S4B" },
+    { "id": "validation", "label": "汇合验证：S5" },
+    { "id": "evolution", "label": "扩展与稳定化：S6" }
+  ],
+  "mainPath": ["s0", "s1", "s2", "s3"],
+  "semanticChecks": {
+    "allowedRoots": ["s0"],
+    "allowedTerminals": ["s6"],
+    "requiredEdges": [
+      { "from": "s0", "to": "s1" },
+      { "from": "s1", "to": "s2" },
+      { "from": "s2", "to": "s3" },
+      { "from": "s3", "to": "s4a" },
+      { "from": "s3", "to": "s4b" },
+      { "from": "s4a", "to": "s5" },
+      { "from": "s4b", "to": "s5" },
+      { "from": "s5", "to": "s6" }
+    ],
+    "requiredPaths": [
+      { "from": "s0", "to": "s5" },
+      { "from": "support", "to": "s3" }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "s0",
+      "lane": "main",
+      "col": 0,
+      "type": "security",
+      "width": 176,
+      "label": "S0 目标与事实基线",
+      "sublabel": "范围 · 契约 · 现状盘点",
+      "tag": "先定方向"
+    },
+    {
+      "id": "s1",
+      "lane": "main",
+      "col": 1,
+      "type": "backend",
+      "width": 176,
+      "label": "S1 最小公共核心",
+      "sublabel": "核心模型 · 确定性 · 单元验证",
+      "tag": "核心首验"
+    },
+    {
+      "id": "s2",
+      "lane": "main",
+      "col": 2,
+      "type": "backend",
+      "width": 176,
+      "label": "S2 可复用能力",
+      "sublabel": "组合能力 · 复用接口 · 回归",
+      "tag": "复用验证"
+    },
+    {
+      "id": "s3",
+      "lane": "main",
+      "col": 3,
+      "type": "messagebus",
+      "width": 176,
+      "label": "S3 最小端到端交付",
+      "sublabel": "输入 · 核心处理 · 输出交接",
+      "tag": "公共交付门"
+    },
+    {
+      "id": "support",
+      "lane": "support",
+      "col": 3,
+      "type": "frontend",
+      "width": 176,
+      "label": "辅助接口与治理",
+      "sublabel": "读取 · 干预 · 审计 · 反馈",
+      "tag": "与 S3 协同验证"
+    },
+    {
+      "id": "s4a",
+      "lane": "parallel",
+      "col": 2,
+      "type": "external",
+      "width": 176,
+      "label": "S4A 专业链 A",
+      "sublabel": "专业投影 · 外部工具 · 验收",
+      "tag": "并行分支 A"
+    },
+    {
+      "id": "s4b",
+      "lane": "parallel",
+      "col": 3,
+      "type": "backend",
+      "width": 176,
+      "label": "S4B 专业链 B",
+      "sublabel": "专业投影 · 外部工具 · 验收",
+      "tag": "并行分支 B"
+    },
+    {
+      "id": "s5",
+      "lane": "validation",
+      "col": 3,
+      "type": "security",
+      "width": 176,
+      "label": "S5 案例汇合与回归",
+      "sublabel": "公开案例 · 端到端 · 通用性",
+      "tag": "依赖汇合"
+    },
+    {
+      "id": "s6",
+      "lane": "evolution",
+      "col": 3,
+      "type": "cloud",
+      "width": 176,
+      "label": "S6 持续扩展与稳定化",
+      "sublabel": "能力扩展 · 接口稳定 · 发布",
+      "tag": "持续演进"
+    }
+  ],
+  "edges": [
+    { "from": "s0", "to": "s1", "label": "目标与契约就绪", "variant": "emphasis", "role": "main" },
+    { "from": "s1", "to": "s2", "label": "公共核心可复用", "variant": "emphasis", "role": "main" },
+    { "from": "s2", "to": "s3", "label": "生成交付闭环", "variant": "emphasis", "role": "main" },
+    { "from": "s2", "to": "support", "label": "开放公共接口", "role": "branch" },
+    { "from": "support", "to": "s3", "label": "共享模型与证据", "role": "branch" },
+    { "from": "s3", "to": "s4b", "label": "专业链 B 交付就绪", "role": "branch" },
+    { "from": "s3", "to": "s4a", "label": "公共交付契约就绪", "role": "branch", "via": [[784.2, 246], [784.2, 372]], "labelAt": [803, 294] },
+    { "from": "s4a", "to": "s5", "label": "分支 A 验证", "role": "branch" },
+    { "from": "s4b", "to": "s5", "label": "分支 B 验证", "role": "branch" },
+    { "from": "s5", "to": "s6", "label": "通用性证据", "variant": "emphasis", "role": "main" }
+  ]
+}
